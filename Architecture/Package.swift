@@ -2,7 +2,7 @@
 import PackageDescription
 
 // PackageGeneratorPlugin's mechanical rules (CODING_STANDARDS.md) as tests, written with swift-llm-check.
-// A separate, test-only package, so the plugin never builds it and its dependencies stay Yams alone.
+// A separate, test-only package, so the plugin never builds it and its dependencies stay swift-yaml alone.
 // Run from the repository root: `swift test --package-path Architecture`.
 let package = Package(
     name: "Architecture",

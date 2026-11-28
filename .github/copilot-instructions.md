@@ -34,7 +34,7 @@ diff Package.swift Package_generated.swift
 ### Targets
 
 - **`Package Generator`** plugin — `Plugins/PackageGenerator/` — the SPM command plugin
-- **`yaml-converter`** executable — `Tools/YamlConverter/` — converts YAML→JSON using Yams; invoked as a subprocess by the plugin
+- **`yaml-converter`** executable — `Tools/YamlConverter/` — converts YAML→JSON using swift-yaml; invoked as a subprocess by the plugin
 - **`package-generator-cli`** binary — ARM64-only artifact bundle from GitHub releases; does the actual Swift import extraction from source files
 
 ### Plugin Pipeline (`PackageGeneratorV2.swift` orchestrates)

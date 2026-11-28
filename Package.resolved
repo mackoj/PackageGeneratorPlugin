@@ -1,13 +1,13 @@
 {
-  "originHash" : "ea179dd2eb469ce0e0dc6830f3014cfef290e2a60486bf64b81ac7997c96f174",
+  "originHash" : "2db6b637d1b332bf583310cc1738713548f22059707295794a4859186b6ee623",
   "pins" : [
     {
-      "identity" : "yams",
+      "identity" : "swift-yaml",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/jpsim/Yams.git",
+      "location" : "https://github.com/mackoj/swift-yaml.git",
       "state" : {
-        "revision" : "deaf82e867fa2cbd3cd865978b079bfcf384ac28",
-        "version" : "6.2.1"
+        "revision" : "e83f48a6e537c0cfa3bba5ea472547513a06d4e9",
+        "version" : "0.1.0"
       }
     }
   ],

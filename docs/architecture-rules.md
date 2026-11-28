@@ -26,7 +26,7 @@ Shared/ParsedPackage.swift -> ../../../Plugins/PackageGenerator/ParsedPackage.sw
 
 ### A plugin file the tests link imports only Foundation.
 
-`core-files-import-only-foundation`: The generator's pure core (CODING_STANDARDS.md, "Pure core, thin shell") is compiled by the plugin, the test target and the benchmarks; the last two cannot import `PackagePlugin`. Yams, the package's only dependency, belongs to `yaml-converter`, not the plugin.
+`core-files-import-only-foundation`: The generator's pure core (CODING_STANDARDS.md, "Pure core, thin shell") is compiled by the plugin, the test target and the benchmarks; the last two cannot import `PackagePlugin`. swift-yaml, the package's only dependency, belongs to `yaml-converter`, not the plugin.
 
 **How to fix:** Keep `PackagePlugin` in the shell: take the value the core needs as a parameter, and report warnings through a closure the caller passes (it calls `Diagnostics.emit`).
 

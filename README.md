@@ -21,7 +21,7 @@ The plugin runs [Package Generator CLI](https://github.com/mackoj/PackageGenerat
 - **Backward compatible**: the old `targetsParameters` config format still works
 - **Config auto-discovery**: finds `packageGenerator.yaml`, `.yml` or `.json`
 
-**Requirements**: Swift 6.2 (Xcode 26) on an Apple silicon Mac; `package-generator-cli` ships as an arm64 macOS binary.
+**Requirements**: Swift 6.2 (Xcode 26) on an Apple silicon Mac with macOS 26; `package-generator-cli` ships as an arm64 macOS binary.
 
 ## Quick Start
 
