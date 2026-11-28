@@ -2,7 +2,7 @@
 import PackageDescription
 
 // PackageGeneratorPlugin's benchmarks, on ordo-one/package-benchmark (https://www.swift.org/blog/benchmarks/).
-// A separate package so the plugin's dependencies stay Yams alone. A `.plugin` target cannot be imported, so
+// A separate package so the plugin's dependencies stay swift-yaml alone. A `.plugin` target cannot be imported, so
 // `GeneratorBenchmarks/Shared` links the plugin's PackagePlugin-free files, like the test target does.
 // Run from the repository root: `swift package --package-path Benchmarks benchmark`.
 let package = Package(

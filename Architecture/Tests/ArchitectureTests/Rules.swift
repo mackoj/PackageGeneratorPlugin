@@ -25,7 +25,7 @@ extension Rule {
         category: .structure,
         rationale: """
             The generator's pure core (CODING_STANDARDS.md, "Pure core, thin shell") is compiled by the plugin, the \
-            test target and the benchmarks; the last two cannot import `PackagePlugin`. Yams, the package's only dependency, belongs to \
+            test target and the benchmarks; the last two cannot import `PackagePlugin`. swift-yaml, the package's only dependency, belongs to \
             `yaml-converter`, not the plugin.
             """,
         howToFix: """

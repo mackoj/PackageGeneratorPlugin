@@ -1,5 +1,5 @@
 import Foundation
-import Yams
+import YAML
 
 enum ConverterError: LocalizedError {
   case missingArgument(String)
@@ -34,17 +34,15 @@ do {
   case ("json", "json"), ("yaml", "yaml"):
     outputData = inputData
   case ("json", "yaml"):
-    let object = try JSONSerialization.jsonObject(with: inputData, options: [.fragmentsAllowed])
-    let yaml = try Yams.dump(object: object)
-    outputData = Data(yaml.utf8)
+    let value = try JSONDecoder().decode(YAMLValue.self, from: inputData)
+    outputData = Data(YAMLEmitter().emit(value).utf8)
   case ("yaml", "json"):
-    guard let inputString = String(data: inputData, encoding: .utf8) else {
-      throw ConverterError.invalidInput("Input data is not valid UTF-8.")
-    }
-    guard let object = try Yams.load(yaml: inputString) else {
+    guard let value = try YAMLValue.parseAll(bytes: [UInt8](inputData)).first else {
       throw ConverterError.invalidInput("YAML input did not produce a value.")
     }
-    outputData = try JSONSerialization.data(withJSONObject: object, options: [.fragmentsAllowed, .prettyPrinted, .sortedKeys])
+    let encoder = JSONEncoder()
+    encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+    outputData = try encoder.encode(value)
   default:
     throw ConverterError.unsupportedFormat("\(arguments.inputFormat) -> \(arguments.outputFormat)")
   }
