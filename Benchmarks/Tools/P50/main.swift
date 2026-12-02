@@ -40,15 +40,21 @@ guard arguments.count == 3 else {
 }
 let before = Dictionary(
     try medians(inFile: arguments[1]).map { ($0.name, $0.medians) }, uniquingKeysWith: { a, _ in a })
-func cell(_ old: Double?, _ new: Double?, _ format: String) -> String {
+/// `value` with `digits` decimals and no grouping, like `%.<digits>f`. A format style, not `String(format:)`, whose
+/// C variadic arguments are unsafe under strict memory safety (SE-0458).
+func fixed(_ value: Double, _ digits: Int) -> String {
+    value.formatted(
+        .number.precision(.fractionLength(digits)).grouping(.never).locale(Locale(identifier: "en_US_POSIX")))
+}
+func cell(_ old: Double?, _ new: Double?, digits: Int) -> String {
     guard let new else { return "" }
-    guard let old else { return String(format: format, new) }
-    return String(format: "\(format) → \(format) (%.2fx)", old, new, new / old)
+    guard let old else { return fixed(new, digits) }
+    return "\(fixed(old, digits)) → \(fixed(new, digits)) (\(fixed(new / old, 2))x)"
 }
 print("| Benchmark | Wall clock p50 (µs) | Mallocs p50 |")
 print("|---|---|---|")
 for (name, after) in try medians(inFile: arguments[2]) {
     let old = before[name]
     print(
-        "| \(name) | \(cell(old?.wallClock, after.wallClock, "%.1f")) | \(cell(old?.mallocs, after.mallocs, "%.0f")) |")
+        "| \(name) | \(cell(old?.wallClock, after.wallClock, digits: 1)) | \(cell(old?.mallocs, after.mallocs, digits: 0)) |")
 }

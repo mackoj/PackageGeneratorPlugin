@@ -55,7 +55,9 @@ guard arguments.count >= 2, let parser = XMLParser(contentsOf: URL(fileURLWithPa
 }
 let count = arguments.count > 2 ? Int(arguments[2]) ?? 20 : 20
 let reader = ProfileReader()
-parser.delegate = reader
+// `XMLParser.delegate` is `unowned(unsafe)` in the Darwin SDK, so the assignment is unsafe under strict memory safety
+// (SE-0458). Safe because `reader` is a top-level constant that outlives `parser.parse()`.
+unsafe parser.delegate = reader
 guard parser.parse() else {
     print("could not read \(arguments[1]): \(parser.parserError.map { "\($0)" } ?? "unknown error")")
     exit(1)
@@ -81,7 +83,10 @@ for frames in reader.samples where !frames.isEmpty {
 func report(_ title: String, _ counts: [String: Int], of total: Int) {
     print(title)
     for (name, samples) in counts.sorted(by: { $0.value > $1.value }).prefix(count) {
-        print(String(format: "%5.1f%%  ", 100 * Double(samples) / Double(max(total, 1))) + name)
+        // A format style, not `String(format:)`, whose C variadic arguments are unsafe (SE-0458); padded like `%5.1f`.
+        let percent = (100 * Double(samples) / Double(max(total, 1))).formatted(
+            .number.precision(.fractionLength(1)).grouping(.never).locale(Locale(identifier: "en_US_POSIX")))
+        print(String(repeating: " ", count: max(0, 5 - percent.count)) + percent + "%  " + name)
     }
 }
 print("\(total) samples")

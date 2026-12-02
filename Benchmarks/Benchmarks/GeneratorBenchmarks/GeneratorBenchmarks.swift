@@ -107,7 +107,9 @@ struct SplitMix64: RandomNumberGenerator {
 }
 
 let benchmarks: @Sendable () -> Void = {
-    Benchmark.defaultConfiguration = .init(
+    // package-benchmark declares `defaultConfiguration` `nonisolated(unsafe)`, so writing it is unsafe under strict
+    // memory safety (SE-0458). Safe because the runner calls this closure once, before any benchmark runs, on one thread.
+    unsafe Benchmark.defaultConfiguration = .init(
         metrics: [.wallClock, .cpuTotal, .mallocCountTotal, .peakMemoryResident, .retainCount],
         // Exact counts and microseconds, so a change of a few percent shows up in a comparison.
         timeUnits: .microseconds,

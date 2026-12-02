@@ -34,8 +34,12 @@ let package = Package(
       dependencies: [
         .product(name: "YAML", package: "swift-yaml"),
       ],
-      path: "Tools/YamlConverter"
+      path: "Tools/YamlConverter",
+      swiftSettings: strictSettings
     ),
+    // `Target.plugin(...)` takes no `swiftSettings:`, so the plugin target gets only the Swift 6 language mode below.
+    // Its PackagePlugin-free files are still checked with `strictSettings` through the test target and the benchmarks,
+    // which compile them via the `Shared/` links.
     .plugin(
       name: "Package Generator",
       capability: .command(
@@ -57,8 +61,21 @@ let package = Package(
     // PackagePlugin-free generator sources directly (symlinked under `Shared/`).
     .testTarget(
       name: "PackageGeneratorTests",
-      path: "Tests/PackageGeneratorTests"
+      path: "Tests/PackageGeneratorTests",
+      swiftSettings: strictSettings
     ),
   ],
   swiftLanguageModes: [.v6]
 )
+
+// Swift 6.2 settings (SE-0458 strict memory safety, SE-0335 ExistentialAny, SE-0409 InternalImportsByDefault,
+// SE-0444 MemberImportVisibility, SE-0480 warning control), on every first-party target that accepts `swiftSettings`.
+var strictSettings: [SwiftSetting] {
+  [
+    .strictMemorySafety(),
+    .enableUpcomingFeature("ExistentialAny"),
+    .enableUpcomingFeature("InternalImportsByDefault"),
+    .enableUpcomingFeature("MemberImportVisibility"),
+    .treatAllWarnings(as: .error),
+  ]
+}

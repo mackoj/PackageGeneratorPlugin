@@ -12,7 +12,7 @@ enum VerboseMode: Equatable {
 }
 
 extension VerboseMode: Codable {
-  init(from decoder: Decoder) throws {
+  init(from decoder: any Decoder) throws {
     let container = try decoder.singleValueContainer()
     if let string = try? container.decode(String.self) {
       switch string {
@@ -28,7 +28,7 @@ extension VerboseMode: Codable {
     }
   }
 
-  func encode(to encoder: Encoder) throws {
+  func encode(to encoder: any Encoder) throws {
     var container = encoder.singleValueContainer()
     switch self {
     case .none:   try container.encode("none")
@@ -42,7 +42,8 @@ extension VerboseMode: Codable {
 // MARK: - LibraryType
 
 /// Linkage for generated `.library` products. `automatic` lets SwiftPM decide (default).
-public enum LibraryType: String, Codable {
+// `Sendable` (SE-0302), stated because a public type is not inferred `Sendable`.
+public enum LibraryType: String, Codable, Sendable {
   case automatic
   case dynamic
   case `static`
@@ -138,7 +139,7 @@ struct ConfigurationV2: Codable {
       self.productName = productName
     }
 
-    init(from decoder: Decoder) throws {
+    init(from decoder: any Decoder) throws {
       let c = try decoder.container(keyedBy: CodingKeys.self)
       name = try c.decode(String.self, forKey: .name)
       type = try c.decodeIfPresent(TargetType.self, forKey: .type) ?? .regular
@@ -163,7 +164,7 @@ struct ConfigurationV2: Codable {
       self.targets = targets
     }
     
-    init(from decoder: Decoder) throws {
+    init(from decoder: any Decoder) throws {
       let container = try decoder.container(keyedBy: CodingKeys.self)
       imports = try container.decodeIfPresent([String: String].self, forKey: .imports) ?? [:]
       targets = try container.decodeIfPresent([String: String].self, forKey: .targets) ?? [:]
@@ -181,7 +182,7 @@ struct ConfigurationV2: Codable {
       self.targets = targets
     }
     
-    init(from decoder: Decoder) throws {
+    init(from decoder: any Decoder) throws {
       let container = try decoder.container(keyedBy: CodingKeys.self)
       imports = try container.decodeIfPresent([String].self, forKey: .imports) ?? []
       targets = try container.decodeIfPresent([String].self, forKey: .targets) ?? []
@@ -245,7 +246,7 @@ struct ConfigurationV2: Codable {
     case targetsParameters // Legacy: migrated in-memory
   }
   
-  init(from decoder: Decoder) throws {
+  init(from decoder: any Decoder) throws {
     let container = try decoder.container(keyedBy: CodingKeys.self)
     
     self.verbose = try container.decodeIfPresent(VerboseMode.self, forKey: .verbose) ?? .none
@@ -294,7 +295,7 @@ struct ConfigurationV2: Codable {
     self.packageDirectoryTargets = groups
   }
   
-  func encode(to encoder: Encoder) throws {
+  func encode(to encoder: any Encoder) throws {
     var container = encoder.container(keyedBy: CodingKeys.self)
     try container.encode(verbose, forKey: .verbose)
     try container.encode(dryRun, forKey: .dryRun)

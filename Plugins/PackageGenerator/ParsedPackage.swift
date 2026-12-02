@@ -1,6 +1,7 @@
 import Foundation
 
-public struct ParsedPackage: Codable, CustomStringConvertible {
+// `Sendable` (SE-0302): a public value type is not inferred `Sendable`, so state it for use across isolation domains.
+public struct ParsedPackage: Codable, CustomStringConvertible, Sendable {
   public var name: String
   public var isTest: Bool
   public var isMacro: Bool = false
@@ -55,7 +56,7 @@ public struct ParsedPackage: Codable, CustomStringConvertible {
   }
 
   public var hasResources: Bool {
-    resources != nil && resources!.isEmpty == false
+    resources.map { !$0.isEmpty } ?? false
   }
 
   public var description: String {

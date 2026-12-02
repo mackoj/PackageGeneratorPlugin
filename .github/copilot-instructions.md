@@ -102,6 +102,8 @@ additionalDependencies:
 
 ### Swift 6 Strict Concurrency
 The package uses `swiftLanguageModes: [.v6]`. All new code must comply with Swift 6 strict concurrency rules.
+Targets that accept `swiftSettings` also use `strictSettings` (strict memory safety, `ExistentialAny`,
+`InternalImportsByDefault`, `MemberImportVisibility`, warnings as errors); see `CODING_STANDARDS.md`.
 
 ### Code Structure
 Top-level functions at file scope (not in types) is the pattern for all phase functions. `PackageGeneratorV2` is the only struct, with `static func generate`.

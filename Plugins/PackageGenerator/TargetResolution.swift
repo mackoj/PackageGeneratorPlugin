@@ -354,7 +354,10 @@ private func enumerateDirectories(
     for item in contents {
       let itemPath = directory.appendingPathComponent(item)
       var isDir: ObjCBool = false
-      if FileManager.default.fileExists(atPath: itemPath.path, isDirectory: &isDir), isDir.boolValue {
+      // `isDirectory:` takes an `UnsafeMutablePointer<ObjCBool>`, unsafe under strict memory safety (SE-0458).
+      // Safe: `&isDir` points at a local that outlives the call, and FileManager writes one `ObjCBool` through it.
+      // Kept over `URLResourceValues.isDirectory`, which does not follow symbolic links as `fileExists` does.
+      if unsafe FileManager.default.fileExists(atPath: itemPath.path, isDirectory: &isDir), isDir.boolValue {
         enumerateDirectories(
           at: itemPath,
           depth: depth + 1,
