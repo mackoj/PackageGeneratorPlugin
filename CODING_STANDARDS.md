@@ -17,6 +17,12 @@ Read during review. The mechanical part is enforced by the `Architecture/` packa
   and `Benchmarks/Benchmarks/GeneratorBenchmarks/Shared` hold symbolic links to the pure files in
   `Plugins/PackageGenerator`, never copies. A file that gains a `PackagePlugin` import can no longer be linked there.
 - **Swift 6 language mode.** All code compiles under strict concurrency (`swiftLanguageModes: [.v6]`).
+- **Strict settings.** Every target that takes `swiftSettings` uses `strictSettings` (strict memory safety,
+  `ExistentialAny`, `InternalImportsByDefault`, `MemberImportVisibility`, warnings as errors), in the root,
+  `Benchmarks/` and `Architecture/` manifests. A `.plugin` target takes no `swiftSettings`, so the plugin's own files
+  must stay clean under the same flags: the pure ones are checked through the test target, the shell by hand. An
+  unavoidable `unsafe` is one expression with a comment stating why it is safe; prefer a safe API (a format style,
+  not `String(format:)`).
 
 ## Behaviour that users rely on
 

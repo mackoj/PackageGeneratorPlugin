@@ -49,12 +49,13 @@ do {
 
   try outputData.write(to: arguments.outputFileURL, options: [.atomic])
 } catch {
-  FileHandle.standardError.write("\(error.localizedDescription)\n".data(using: .utf8)!)
+  FileHandle.standardError.write(Data("\(error.localizedDescription)\n".utf8))
   exit(EXIT_FAILURE)
 }
 
-func parseArguments(_ arguments: [String]) throws -> ConverterArguments {
-  func value(after flag: String) throws -> String {
+// Typed throws (SE-0413): argument parsing can only fail with `ConverterError`.
+func parseArguments(_ arguments: [String]) throws(ConverterError) -> ConverterArguments {
+  func value(after flag: String) throws(ConverterError) -> String {
     guard let index = arguments.firstIndex(of: flag), index < arguments.index(before: arguments.endIndex) else {
       throw ConverterError.missingArgument(flag)
     }

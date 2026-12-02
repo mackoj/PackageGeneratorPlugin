@@ -33,7 +33,7 @@ func generateProductsSection(
     return "// MARK: - Targets\npackage.products.append(contentsOf: [\n])\n"
   }
 
-  let body = lines.dropLast().map { $0 + "," }.joined(separator: "\n")
-    + "\n" + lines.last!
+  // Same text as appending "," to every line but the last, without the force unwrap or a copy per line.
+  let body = lines.joined(separator: ",\n")
   return "// MARK: - Targets\npackage.products.append(contentsOf: [\n\(body)\n])\n\n"
 }

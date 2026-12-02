@@ -262,3 +262,26 @@ struct GeneratedPackageCountMarkSettingTests {
     #expect(legacy.includePackageCountMark == true)
   }
 }
+
+// MARK: - ParsedPackage
+
+@Suite("ParsedPackage")
+struct ParsedPackageTests {
+
+  @Test("`hasResources` is true only for a non-empty `resources` value")
+  func hasResources() {
+    var package = lib("Foo")
+    #expect(!package.hasResources)
+    package.resources = ""
+    #expect(!package.hasResources)
+    package.resources = "Resources"
+    #expect(package.hasResources)
+  }
+
+  @Test("A parsed package and its library type cross to another task (SE-0302 `Sendable`)")
+  func crossesIsolation() async {
+    let package = lib("Foo", libraryType: .dynamic)
+    let lines = await Task.detached { productLines([package]) }.value
+    #expect(lines == [#".library(name: "Foo", type: .dynamic, targets: ["Foo"])"#])
+  }
+}

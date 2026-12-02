@@ -7,7 +7,7 @@ enum ConfigLoader {
   enum LoadError: Error {
     case fileNotFound
     case invalidFormat
-    case decodingFailed(Error)
+    case decodingFailed(any Error)
   }
   
   /// Load config, auto-detecting file format and location.

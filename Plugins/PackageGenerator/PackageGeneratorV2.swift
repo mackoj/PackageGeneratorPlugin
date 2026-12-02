@@ -90,7 +90,10 @@ struct PackageGeneratorV2 {
 
     if config.leafInfo {
       let analysis = analyzeDependencyGraph(parsedPackages)
-      logVerbose("Dependency graph: \(analysis.leafNodes.count) leaf nodes, \(analysis.heavyNodes.count) heavy, avg \(String(format: "%.2f", analysis.averageDependenciesPerTarget)) deps/target", config)
+      // A format style, not `String(format:)`, whose C variadic arguments are unsafe under strict memory safety (SE-0458).
+      let average = analysis.averageDependenciesPerTarget.formatted(
+        .number.precision(.fractionLength(2)).grouping(.never).locale(Locale(identifier: "en_US_POSIX")))
+      logVerbose("Dependency graph: \(analysis.leafNodes.count) leaf nodes, \(analysis.heavyNodes.count) heavy, avg \(average) deps/target", config)
     }
 
     // Render & Write
