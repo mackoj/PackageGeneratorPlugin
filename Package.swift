@@ -13,7 +13,7 @@ let package = Package(
     .plugin(name: "PackageGenerator", targets: ["Package Generator"]),
   ],
   dependencies: [
-    .package(url: "https://github.com/mackoj/swift-yaml.git", from: "1.0.0-rc.1"),
+    .package(url: "https://github.com/mackoj/swift-yaml.git", from: "1.0.0"),
     // .package(path: "/Users/mac-JMACKO01/Developer/PackageGeneratorCLI"),
   ],
   targets: [

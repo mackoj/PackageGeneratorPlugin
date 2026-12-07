@@ -1,13 +1,13 @@
 {
-  "originHash" : "0d71732bd96d86c4165e590695fd0aa0f819f64671adb9d4b83af733fda6fe89",
+  "originHash" : "571f0ebf07531d7a8842d621e22082534a040066760335d9a5e7e701a6b50c91",
   "pins" : [
     {
       "identity" : "swift-yaml",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/mackoj/swift-yaml.git",
       "state" : {
-        "revision" : "7d1389348c7a1d3e3de6243c39004b0abf77ca70",
-        "version" : "1.0.0-rc.1"
+        "revision" : "2c2154b3f7cd2014d006f941c71d8d7c3cb43122",
+        "version" : "1.0.0"
       }
     }
   ],
