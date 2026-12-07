@@ -34,10 +34,10 @@ do {
   case ("json", "json"), ("yaml", "yaml"):
     outputData = inputData
   case ("json", "yaml"):
-    let value = try JSONDecoder().decode(YAMLValue.self, from: inputData)
-    outputData = Data(YAMLEmitter().emit(value).utf8)
+    let value = try JSONDecoder().decode(YAML.Value.self, from: inputData)
+    outputData = Data(YAML.Emitter().emit(value).utf8)
   case ("yaml", "json"):
-    guard let value = try YAMLValue.parseAll(bytes: [UInt8](inputData)).first else {
+    guard let value = try YAML.Value.parseAll(bytes: inputData.span).first else {
       throw ConverterError.invalidInput("YAML input did not produce a value.")
     }
     let encoder = JSONEncoder()
