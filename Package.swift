@@ -6,14 +6,14 @@ import PackageDescription
 let package = Package(
   name: "PackageGeneratorPlugin",
   platforms: [
-    // swift-yaml (the YAML converter) uses `Span` and `InlineArray`, which ship in the macOS 26 standard library.
-    .macOS(.v26),
+    // The minimum of swift-yaml (the YAML converter) and of the package-generator-cli binary.
+    .macOS(.v13),
   ],
   products: [
     .plugin(name: "PackageGenerator", targets: ["Package Generator"]),
   ],
   dependencies: [
-    .package(url: "https://github.com/mackoj/swift-yaml.git", from: "1.0.0"),
+    .package(url: "https://github.com/mackoj/swift-yaml.git", from: "1.1.0"),
     // .package(path: "/Users/mac-JMACKO01/Developer/PackageGeneratorCLI"),
   ],
   targets: [

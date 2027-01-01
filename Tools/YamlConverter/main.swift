@@ -37,7 +37,7 @@ do {
     let value = try JSONDecoder().decode(YAML.Value.self, from: inputData)
     outputData = Data(YAML.Emitter().emit(value).utf8)
   case ("yaml", "json"):
-    guard let value = try YAML.Value.parseAll(bytes: inputData.span).first else {
+    guard let value = try YAML.Value.parseAll(bytes: Array(inputData)).first else {
       throw ConverterError.invalidInput("YAML input did not produce a value.")
     }
     let encoder = JSONEncoder()
